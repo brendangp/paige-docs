@@ -21,6 +21,8 @@ Read the first two sections before you do anything else. They are the fastest ro
 | The agent keeps trying the same failing thing | Restore, then break the request into smaller steps |
 | A deploy came back with warnings | [Read what the warning named](/guides/deploy#deployed-with-warnings) — it's a partial success |
 | You're not sure if it's Paige or Meta | [Use the table below](#is-it-paige-or-is-it-meta) |
+| On Paige Dev, messages your bot sends to other numbers never arrive | That's expected: on Paige Dev your bot can only message your linked phone. See [Your bot can only message your linked phone](/guides/testing#your-bot-can-only-message-your-linked-phone) |
+| An error mentions *code generation from strings* | See [below](#an-error-mentions-code-generation-from-strings) |
 | The chat says *You're sending messages too quickly* | Wait a minute, then send your message again. The limit is 20 messages a minute, per person |
 
 ## Your live bot is probably still fine
@@ -79,6 +81,14 @@ Two habits make this work much better:
 <Warning>
   Asking the agent to fix its own mistake is a **new request**, and it uses credits like any other. If the same fix fails twice, stop asking and restore instead — a third attempt on a bad starting point usually costs more than going back.
 </Warning>
+
+### An error mentions code generation from strings
+
+If your bot's code uses `eval` or `new Function` — building code out of text while it runs — that no longer works on Paige. Bots are kept from doing it for safety, and your bot stops with an error that mentions **code generation from strings**.
+
+Paige never writes bots this way, so this only affects code that was pasted in by hand. Ask the agent to rewrite that part without it:
+
+> "Rewrite the part of my bot that uses eval so it doesn't need it."
 
 ## The agent is stuck or going round in circles
 

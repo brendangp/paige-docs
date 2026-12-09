@@ -6,6 +6,14 @@ description: "Release notes and updates for Paige — new features, improvements
 
 Track new features, improvements, and fixes shipped to Paige.
 
+## December 2026
+
+### Changes
+
+- **On Paige Dev, your bot can only message your linked phone.** Sends from the shared test number to any other number, such as a staff alert or a list of customers, are refused. After you connect your own number and deploy, your bot sends to anyone as usual. See [Your bot can only message your linked phone](/guides/testing#your-bot-can-only-message-your-linked-phone).
+- **`eval` and `new Function` no longer work in bot code.** A bot that uses them stops with an error mentioning **code generation from strings**. Paige never writes bots this way, so only hand-pasted code is affected. See [An error mentions code generation from strings](/guides/troubleshooting#an-error-mentions-code-generation-from-strings).
+- **Flows that show a customer their own information know who opened them when your bot sends the flow in the chat.** Opened any other way, they show an empty list or a short message instead of failing. See [Flows that show a customer their own information](/guides/flows/dynamic-flows#flows-that-show-a-customer-their-own-information).
+
 ## November 2026
 
 ### New features
