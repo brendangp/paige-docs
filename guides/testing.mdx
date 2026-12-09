@@ -40,6 +40,16 @@ Once your number is linked, message the Paige Dev number from WhatsApp. The mess
 
 The card also gives you **Clear test data** to wipe what your testing has accumulated, and **Unlink** when you're finished.
 
+### Your bot can only message your linked phone
+
+Paige Dev is a shared number for testing, so while your bot runs there it can send WhatsApp messages **only to the phone linked to your project**. If your bot tries to message any other number from Paige Dev — a staff member it alerts about a new order, say, or a list of customers — that send is refused and nothing reaches that number.
+
+Your bot isn't broken. Once you [connect your own WhatsApp number](/whatsapp-setup) and [deploy](/guides/deploy), it sends to anyone as usual.
+
+<Tip>
+  To test a message that normally goes to someone else, such as a staff alert, temporarily point it at your own linked phone while you test on Paige Dev.
+</Tip>
+
 ### Try a test template on your linked phone
 
 Once you've linked a phone, the Paige Dev card has a **Try now** button (tooltip: *Try it on your phone*). Click it and Paige delivers a pre-built Meta template — with an embedded flow-trigger button — straight to your linked WhatsApp number, so you can verify template rendering and flow buttons end-to-end without doing a full deploy.
